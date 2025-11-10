@@ -29,7 +29,7 @@ products.forEach((product) => {
           )}</div>
 
           <div class="product-quantity-container">
-            <select>
+            <select class= "select-${product.id}">
               <option selected value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
@@ -51,7 +51,7 @@ products.forEach((product) => {
           </div>
 
           <button class="add-to-cart-button button-primary js-add-to-cart"
-          data-product-id=' ${product.id}'
+          data-product-id="${product.id}"
           >Add to Cart</button>
         </div>
   `;
@@ -64,7 +64,8 @@ let button = document.querySelectorAll(".js-add-to-cart");
 button.forEach((button) => {
   button.addEventListener("click", () => {
     const productId = button.dataset.productId;
-
+    const select = document.querySelector(`.select-${productId}`);
+    let selectValue = Number(select.value);
     let matchingItem;
 
     cart.forEach((item) => {
@@ -74,11 +75,11 @@ button.forEach((button) => {
     });
 
     if (matchingItem) {
-      matchingItem.quantity++;
+      matchingItem.quantity += selectValue;
     } else {
       cart.push({
         productId: productId,
-        quantity: 1,
+        quantity: selectValue,
       });
     }
     let cartQuantity = 0;
