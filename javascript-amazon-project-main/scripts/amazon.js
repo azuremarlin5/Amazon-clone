@@ -45,7 +45,7 @@ products.forEach((product) => {
 
           <div class="product-spacer"></div>
 
-          <div class="added-to-cart">
+          <div class="added-to-cart js-added-to-cart-${product.id}">
             <img src="images/icons/checkmark.png" />
             Added
           </div>
@@ -87,6 +87,15 @@ button.forEach((button) => {
       cartQuantity += item.quantity;
     });
     cartNo.innerText = cartQuantity;
+
+    let color = document.querySelector(
+      `.added-to-cart.js-added-to-cart-${productId}`
+    );
+
+    color.style.opacity = "1";
+    setTimeout(() => {
+      color.style.opacity = "0";
+    }, 2000);
   });
 });
 
