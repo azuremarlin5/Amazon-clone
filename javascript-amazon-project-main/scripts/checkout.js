@@ -3,6 +3,7 @@ import { products } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 import dayjs from " https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import { deliveryOption } from "../data/delivery option.js";
+import { updateDeliveryOption } from "../data/cart.js";
 
 const today = dayjs();
 const deliveryDate = today.add(7, "day");
@@ -91,7 +92,9 @@ function deliveryOptionHTML(productId, cartItem) {
 
     const isChecked = DeliveryOption.id === cartItem.deliveryOptionId;
     html += `      
-                <div class="delivery-option">
+                <div class="delivery-option js-delivery-option" data-delivery-option-id="${
+                  DeliveryOption.id
+                }" data-product-id="${productId}"> 
                   <input
                     type="radio"
                     ${isChecked ? "checked" : ""}
@@ -172,5 +175,13 @@ document.querySelectorAll(".save-quantity-link").forEach((link) => {
     updateCartNo();
     // debug: log the saved cart so it's easy to confirm the change in DevTools
     console.log("cart after save:", JSON.parse(localStorage.getItem("cart")));
+  });
+});
+
+document.querySelectorAll(".js-delivery-option").forEach((element) => {
+  element.addEventListener("click", () => {
+    let productId = element.dataset.productId;
+    let DeliveryOptionId = element.dataset.deliveryOptionId;
+    updateDeliveryOption(productId, DeliveryOptionId);
   });
 });

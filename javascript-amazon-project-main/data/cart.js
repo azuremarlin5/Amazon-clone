@@ -59,3 +59,14 @@ export function updateQuantity(productId, newQuantity) {
   });
   saveTostorage();
 }
+
+export function updateDeliveryOption(productId, DeliveryOptionId) {
+  let matchingItem;
+  cart.forEach((cartItem) => {
+    if (cartItem.productId === productId) {
+      matchingItem = cartItem;
+    }
+  });
+  matchingItem.deliveryOptionId = DeliveryOptionId;
+  saveTostorage();
+}
