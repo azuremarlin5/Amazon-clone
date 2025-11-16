@@ -96,3 +96,14 @@ button.forEach((button) => {
 });
 
 let cartNo = document.querySelector(".cart-quantity");
+
+let no = document.querySelector(".cart-quantity");
+
+function updateCartNumber() {
+  let cartQuantity = 0;
+  cart.forEach((cartItem) => {
+    cartQuantity += cartItem.quantity;
+  });
+  no.innerHTML = `${cartQuantity}`;
+}
+updateCartNumber();
