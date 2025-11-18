@@ -15,3 +15,14 @@ export const deliveryOption = [
     priceCents: 999,
   },
 ];
+
+export function getDeliveryOption (deliveryOptionId) {
+   let DeliveryOption1;
+
+    deliveryOption.forEach((option) => {
+      if (option.id === deliveryOptionId) {
+        DeliveryOption1 = option;
+      }
+    });
+    return DeliveryOption1 || deliveryOption[0]
+}

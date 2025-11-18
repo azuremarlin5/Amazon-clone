@@ -1,9 +1,13 @@
 import { cart, deleteFromCart, updateQuantity } from "../../data/cart.js";
-import { products } from "../../data/products.js";
+import { products, getProduct } from "../../data/products.js";
 import { formatCurrency } from "../utils/money.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
-import { deliveryOption } from "../../data/delivery option.js";
+import {
+  deliveryOption,
+  getDeliveryOption,
+} from "../../data/delivery option.js";
 import { updateDeliveryOption } from "../../data/cart.js";
+import { renderToPaymentSummary } from "./payment-summary.js";
 
 const today = dayjs();
 const deliveryDate = today.add(7, "day");
@@ -14,22 +18,10 @@ export function orderSummary() {
 
   cart.forEach((cartItem) => {
     const productId = cartItem.productId;
-    let matchingProduct;
-
-    products.forEach((product) => {
-      if (product.id === productId) {
-        matchingProduct = product;
-      }
-    });
+    const matchingProduct = getProduct(productId);
 
     const deliveryOptionId = cartItem.deliveryOptionId;
-    let DeliveryOption1;
-
-    deliveryOption.forEach((option) => {
-      if (option.id === deliveryOptionId) {
-        DeliveryOption1 = option;
-      }
-    });
+    let DeliveryOption1 = getDeliveryOption(deliveryOptionId);
 
     const today = dayjs();
     const deliveryDate = today.add(DeliveryOption1.deliveryDays, "day");
@@ -123,6 +115,7 @@ export function orderSummary() {
         `.js-cart-item-container-${productId}`
       );
       container.remove();
+      orderSummary();
     });
   });
 
@@ -184,6 +177,7 @@ export function orderSummary() {
       let DeliveryOptionId = element.dataset.deliveryOptionId;
       updateDeliveryOption(productId, DeliveryOptionId);
       orderSummary();
+      renderToPaymentSummary();
     });
   });
 }
