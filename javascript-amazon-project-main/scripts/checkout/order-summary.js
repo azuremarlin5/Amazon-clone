@@ -9,9 +9,7 @@ import {
 import { updateDeliveryOption } from "../../data/cart.js";
 import { renderToPaymentSummary } from "./payment-summary.js";
 
-const today = dayjs();
-const deliveryDate = today.add(7, "day");
-console.log(deliveryDate.format("MMMM, D, dddd, YYYY"));
+
 
 export function orderSummary() {
   let cartSummaryHTML = "";
@@ -116,6 +114,7 @@ export function orderSummary() {
       );
       container.remove();
       orderSummary();
+      renderToPaymentSummary();
     });
   });
 
@@ -139,6 +138,7 @@ export function orderSummary() {
       container.classList.add("is-editing-quantity");
 
       console.log(productId);
+      renderToPaymentSummary();
     });
   });
 
@@ -168,6 +168,7 @@ export function orderSummary() {
       // update the header/cart total display to reflect the changed quantity
       updateCartNo();
       console.log("cart after save:", JSON.parse(localStorage.getItem("cart")));
+      renderToPaymentSummary();
     });
   });
 
