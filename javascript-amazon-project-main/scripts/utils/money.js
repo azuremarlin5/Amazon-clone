@@ -1,3 +1,3 @@
-export function formatCurrency(priceCents) {
+function formatCurrency(priceCents) {
   return (Math.round(priceCents) / 100).toFixed(2);
 }
