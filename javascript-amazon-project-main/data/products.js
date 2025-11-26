@@ -51,8 +51,33 @@ class Clothing extends Product {
     return `<a href="${this.sizeChartLink}" target = '_blank'>Size Chart</a>`;
   }
 }
+/*
+const date = new Date()
+console.log(date)
+date.toLocaleTimeString()
+console.log(date.toLocaleTimeString())
+*/
 
 
+
+/* const object2 = {
+  a:2,
+  b:this.a
+}
+console.log(this)
+*/
+
+/* function logThis () {
+  console.log(this)
+}
+logThis.call(3)
+
+const object2 = {
+  method : () => {
+    console.log(this)
+  }
+}
+  */
 
 export const products = [
   {
