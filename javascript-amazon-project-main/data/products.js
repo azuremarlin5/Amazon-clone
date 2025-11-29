@@ -96,7 +96,6 @@ export function loadProduct(fun) {
   xhr.open("GET", "https://supersimplebackend.dev/products");
   xhr.send();
   
-  console.log("load products");
 }
 
 /*
