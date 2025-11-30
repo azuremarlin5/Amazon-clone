@@ -6,13 +6,17 @@ import { loadProduct, loadProductFetch } from "../data/products.js";
 import { loadCart } from "../data/cart.js";
 
 async function loadPage() {
-  await loadProductFetch();
+  try {
+    await loadProductFetch();
 
-  await new Promise((resolve) => {
-    loadCart(() => {
-      resolve();
+    await new Promise((resolve) => {
+      loadCart(() => {
+        resolve();
+      });
     });
-  });
+  } catch (error) {
+    console.error("Error loading data:", error);
+  }
 
   orderSummary();
   renderToPaymentSummary();

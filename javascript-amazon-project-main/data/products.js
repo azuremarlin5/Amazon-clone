@@ -91,6 +91,8 @@ export function loadProductFetch() {
         }
         return new Product(productDetails);
       });
+    }).catch(() => {
+      console.log("Failed to load products data.");
     });
 
   return promise;
